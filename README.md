@@ -160,6 +160,9 @@ The browser's faces are `REPL_DocBrowser_` followed by `title`, `pane_title`, `b
 browser's own colours for it, including those it picks for light and dark terminals in Julia
 1.14 and later. Changes show in a new Julia session.
 
+[`lackluster-night.toml`](docs/src/assets/lackluster-night.toml) is a complete example, a
+dark theme for the REPL and every face of the browser.
+
 ## For AI agents
 
 The pages are also available as plain text, so that coding agents can read the documentation

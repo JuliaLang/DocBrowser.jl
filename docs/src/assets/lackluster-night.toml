@@ -1,0 +1,152 @@
+# Lackluster Night, a faces.toml for Julia and the documentation browser.
+# Shared by TheCedarPrince in https://github.com/JuliaLang/DocBrowser.jl/issues/46.
+# Adapted from Duncan Marsh's Neovim theme: https://github.com/slugbyte/lackluster.nvim
+# Copy it to ~/.julia/config/faces.toml.
+
+# Base terminal colors
+[default]
+foreground = "#CCCCCC"
+background = "#101010"
+
+# Normal ANSI colors
+[black]
+foreground = "#000000"
+
+[red]
+foreground = "#D70000"
+
+[green]
+foreground = "#789978"
+
+[yellow]
+foreground = "#FFAA88"
+
+[blue]
+foreground = "#7788AA"
+
+[magenta]
+foreground = "#708090"
+
+[cyan]
+foreground = "#DEEEED"
+
+[white]
+foreground = "#CCCCCC"
+
+# Bright ANSI colors
+[bright_black]
+foreground = "#191919"
+
+[bright_red]
+foreground = "#D70000"
+
+[bright_green]
+foreground = "#789978"
+
+[bright_yellow]
+foreground = "#FFAA88"
+
+[bright_blue]
+foreground = "#7788AA"
+
+[bright_magenta]
+foreground = "#708090"
+
+[bright_cyan]
+foreground = "#DEEEED"
+
+[bright_white]
+foreground = "#DDDDDD"
+
+# Semantic faces
+
+[shadow]
+foreground = "bright_white"
+
+[region]
+foreground = "#CCCCCC"
+background = "#444444"
+
+[emphasis]
+foreground = "#DEEEED"
+
+[highlight]
+foreground = "#FFAA88"
+
+[code]
+foreground = "#DEEEED"
+
+# Message severity faces
+
+[error]
+foreground = "#D70000"
+
+[warning]
+foreground = "#FFAA88"
+
+[success]
+foreground = "#789978"
+
+[info]
+foreground = "#7788AA"
+
+[note]
+foreground = "#708090"
+
+[tip]
+foreground = "#789978"
+
+# The documentation browser
+
+[REPL_DocBrowser]
+
+# Main titles and layout
+title       = { foreground = "#DEEEED" }
+pane_title  = { foreground = "#CCCCCC" }
+border      = { foreground = "#708090" }
+section     = { foreground = "#789978" }
+bar         = { foreground = "#CCCCCC", background = "#191919" }
+
+# Selection and interaction
+selected    = { foreground = "#CCCCCC", background = "#2A2A2A" }
+unfocused   = { foreground = "#7A7A7A" }
+hover       = { foreground = "#DEEEED", background = "#2A2A2A" }
+selection   = { foreground = "#CCCCCC", background = "#444444" }
+cursor      = { foreground = "#101010", background = "#AAAAAA" }
+
+# Content
+code_block  = { foreground = "#DEEEED", background = "#191919" }
+
+# Secondary text
+dim         = { foreground = "white" }
+internal    = { foreground = "white" }
+
+# Keyboard shortcuts and hints
+key         = { foreground = "#FFAA88" }
+tip         = { foreground = "#789978" }
+tip_title   = { foreground = "#DEEEED" }
+
+# Search
+match       = { foreground = "#101010", background = "#FFAA88" }
+searchbox   = { foreground = "#CCCCCC", background = "#2A2A2A" }
+
+# Links
+link        = { foreground = "#DEEEED" }
+link_active = { foreground = "#FFAA88" }
+
+# Export visibility
+exported    = { foreground = "#789978" }
+public      = { foreground = "#789978" }
+
+# Symbol kinds
+kind_module   = { foreground = "#7788AA" }
+kind_type     = { foreground = "#DEEEED" }
+kind_function = { foreground = "#789978" }
+kind_macro    = { foreground = "#FFAA88" }
+kind_constant = { foreground = "#D70000" }
+kind_global   = { foreground = "#CCCCCC" }
+
+# Browser logo
+logo_red    = { foreground = "#D70000" }
+logo_green  = { foreground = "#789978" }
+logo_purple = { foreground = "#708090" }

@@ -1,6 +1,7 @@
 using Test
 using REPL
 import StyledStrings
+import TOML
 # The browser downloads package manuals by itself when it opens, which tests must not.
 ENV["JULIA_DOCBROWSER_AUTODOWNLOAD"] = "no"
 # Loading the browser should not load Downloads, unless something already has.
@@ -2068,6 +2069,32 @@ end
     # The shades are mixed from the background the terminal reported.
     faces = Dict(DocBrowser.theme_faces(:dark, UInt32(0x101010)))
     @test faces[:REPL_DocBrowser_bar] == StyledStrings.Face(background=StyledStrings.SimpleColor(0x1c1c1c))
+end
+
+@testset "the faces in the docs" begin
+    root = pkgdir(DocBrowser)
+    names = Set(chopprefix(string(first(f)), "REPL_DocBrowser_") for f in DocBrowser.FACES)
+    readme = read(joinpath(root, "README.md"), String)
+    list = match(r"faces are `REPL_DocBrowser_` followed by (.*?)\. A face"s, readme)
+    @test Set(m[1] for m in eachmatch(r"`(\w+)`", list[1])) == names
+    # A colour that StyledStrings cannot read is dropped without a warning.
+    readable(spec) = all(spec) do (k, v)
+        k in ("foreground", "background") ? tryparse(StyledStrings.SimpleColor, v) !== nothing : true
+    end
+    for file in ("README.md", joinpath("docs", "src", "index.md"))
+        for block in eachmatch(r"```toml\n(.*?)```"s, read(joinpath(root, file), String))
+            toml = TOML.parse(block[1])
+            @test keys(get(toml, "REPL_DocBrowser", Dict())) ⊆ names
+            @test all(readable, values(get(toml, "REPL_DocBrowser", Dict())))
+        end
+    end
+    # The complete example sets every face of the browser, and only faces that exist.
+    example = TOML.parsefile(joinpath(root, "docs", "src", "assets", "lackluster-night.toml"))
+    browser = pop!(example, "REPL_DocBrowser")
+    @test Set(keys(browser)) == names
+    @test all(readable, values(browser))
+    @test all(n -> haskey(StyledStrings.FACES.current[], Symbol(n)), keys(example))
+    @test all(readable, values(example))
 end
 
 @testset "pictures" begin

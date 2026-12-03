@@ -124,7 +124,8 @@ dim = { foreground = "white" }
 internal = { foreground = "white" }
 ```
 
-The README lists every `REPL_DocBrowser_*` face.
+[`lackluster-night.toml`](assets/lackluster-night.toml) is a complete example, a dark theme
+for the REPL and every face of the browser.
 
 ## Reference
 
