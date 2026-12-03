@@ -133,6 +133,36 @@ browser looked and why it found no more.
   only with `terminal.integrated.enableImages` on and GPU acceleration in use.
 - `GITHUB_TOKEN`: raises GitHub's limit on the requests that finding those manuals makes.
 
+### Colours
+
+The browser draws with [StyledStrings](https://docs.julialang.org/en/v1/stdlib/StyledStrings/)
+faces, so its colours are set in `~/.julia/config/faces.toml` like the REPL's own. Internal
+names, counts and other secondary text use Julia's `shadow` face, which some terminal themes
+draw too close to the background. To make it brighter everywhere:
+
+```toml
+shadow = { foreground = "bright_white" }
+```
+
+or only in the browser:
+
+```toml
+[REPL_DocBrowser]
+dim = { foreground = "white" }
+internal = { foreground = "white" }
+```
+
+The browser's faces are `REPL_DocBrowser_` followed by `title`, `pane_title`, `border`,
+`section`, `bar`, `selected`, `unfocused`, `hover`, `selection`, `cursor`, `code_block`, `dim`,
+`key`, `tip`, `tip_title`, `match`, `searchbox`, `link`, `link_active`, `exported`, `public`,
+`internal`, `kind_module`, `kind_type`, `kind_function`, `kind_macro`, `kind_constant`,
+`kind_global`, `logo_red`, `logo_green` and `logo_purple`. A face set there replaces the
+browser's own colours for it, including those it picks for light and dark terminals in Julia
+1.14 and later. Changes show in a new Julia session.
+
+[`lackluster-night.toml`](docs/src/assets/lackluster-night.toml) is a complete example, a
+dark theme for the REPL and every face of the browser.
+
 ## For AI agents
 
 The pages are also available as plain text, so that coding agents can read the documentation

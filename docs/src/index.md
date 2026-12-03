@@ -111,6 +111,22 @@ to know why, `DocBrowser.explain_docs("Name")` says where the browser looked.
 | `JULIA_DOCBROWSER_SEARCH_URL` | the web search for packages with no known repository, with `%s` for the query (default DuckDuckGo) |
 | `JULIA_EDITOR` | the editor that `e` opens |
 
+The colours are [StyledStrings](https://docs.julialang.org/en/v1/stdlib/StyledStrings/)
+faces, set in `~/.julia/config/faces.toml`. Secondary text, such as internal names, uses
+Julia's `shadow` face; if your terminal theme draws it too faintly, brighten it everywhere or
+only in the browser:
+
+```toml
+shadow = { foreground = "bright_white" }
+
+[REPL_DocBrowser]
+dim = { foreground = "white" }
+internal = { foreground = "white" }
+```
+
+[`lackluster-night.toml`](assets/lackluster-night.toml) is a complete example, a dark theme
+for the REPL and every face of the browser.
+
 ## Reference
 
 ```@docs
